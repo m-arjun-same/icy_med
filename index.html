@@ -102,6 +102,8 @@
 
 <div class="band" aria-hidden="true"><div class="band__track cond"><span>Results that look natural</span><span>Prices you see upfront</span><span>No surgery</span><span>Free consult</span></div></div>
 
+<div style="background:#D3E6EF;overflow:hidden;padding:20px 0"><div id="claimsTrack" style="display:flex;gap:70px;white-space:nowrap;font-size:clamp(24px,3vw,44px);font-weight:800;text-transform:uppercase"></div></div>
+<script>document.getElementById('claimsTrack').innerHTML=Array(4).fill(['Results that look natural','Prices you see upfront','No surgery','Free consult'].map(t=>'<span>'+t+'</span><i style="color:#7EB0C6;font-style:normal">✦</i>').join('')).join('');</script>
 <section class="state sp" aria-labelledby="state-h">
   <h2 class="sr-only" id="state-h">Built for confidence, glow and real results</h2>
   <p class="state__lines cond wrap" aria-hidden="true">
@@ -194,6 +196,13 @@
   </div>
 </section>
 
+<section class="sp wrap" id="prices"><h2 style="font-size:clamp(44px,6vw,96px);text-transform:uppercase;letter-spacing:-.03em">All prices</h2>
+<p style="font-size:19px;color:#3A4246;margin:18px 0 40px">Starting prices, confirmed at your free consultation. Financing available.</p>
+<div id="priceList"></div></section>
+<script>
+const PRICES=[['Liquid BBL',2800,'200 ml · from'],['Botox Full Face',850,'per session'],['Dermal Fillers',600,'per syringe · from'],['Morpheus8',750,'face session'],['XERF Tightening',2000,'per session'],['Medical Facial',160,'60 minutes'],['Head Spa',120,'per session'],['IV Therapy',150,'per drip · from'],['Laser Hair Removal',35,'per area · from'],['PRP Treatment',400,'per session']];
+document.getElementById('priceList').innerHTML=PRICES.map(([n,p,u])=>'<div style="display:grid;grid-template-columns:1fr auto auto;gap:30px;align-items:center;padding:24px 0;border-bottom:1px solid rgba(11,12,13,.12)"><div><h3 style="font-size:clamp(24px,3vw,40px)">'+n+'</h3><p style="color:#737C81">'+u+'</p></div><b style="font-size:24px">$'+p.toLocaleString()+(u.includes('from')?'+':'')+'</b><a href="https://www.joinblvd.com/b/icmedspa/widget#/cart" target="_blank" rel="noopener" style="border:1px solid #0B0C0D;border-radius:999px;padding:12px 22px;font-family:monospace;font-size:12px;text-transform:uppercase">Book</a></div>').join('');
+</script>
 <section class="notes sp" id="notes" aria-labelledby="notes-h">
   <div class="notes__inner wrap">
     <div><span class="mono">Client stories</span><h2 class="cond" id="notes-h" data-split>Notes from the treatment room.</h2><p>Real treatment journeys, honest advice and what to expect before, during and after your visit. Drag the photos around.</p><a class='pillbtn pillbtn--dark' href='/journal'>Read stories <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h14M9 2l6 6-6 6"/></svg></a></div>
