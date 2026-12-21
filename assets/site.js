@@ -227,7 +227,7 @@
       ' uv+=normalize(d+1e-5)*rip;',
       ' vec2 c=cover(uv);float sp=.0025*str+.0005;',
       ' vec3 col=vec3(texture2D(t,c+vec2(sp,0.)).r,texture2D(t,c).g,texture2D(t,c-vec2(sp,0.)).b);',
-      ' float glint=pow(max(0.,sin(c.x*60.+time*1.4)*sin(c.y*40.-time)),18.)*.1;',
+      ' float glint=0.;',
       ' col+=glint*vec3(1.,.97,.9);gl_FragColor=vec4(col,1.);}'].join('\n');
     function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s}
     try{
