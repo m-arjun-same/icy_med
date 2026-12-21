@@ -154,7 +154,7 @@ div:has(>#claimsTrack){display:none!important}
 <nav class="h3-nav"><span class="h3-logo">IC <small>MED SPA</small></span>
 <a href="https://www.joinblvd.com/b/icmedspa/widget#/cart">Book Now →</a></nav>
 <div class="h3-word">GLOW</div>
-<img class="h3-char" src="img/character-water-generated.webp" alt="IC Med Spa doctor">
+<img class="h3-char" src="img/character-water-alpha.png" alt="IC Med Spa doctor">
 
 <div class="h3-left"><p>—&nbsp;&nbsp;MOVE IN CONFIDENCE</p><h1>FIND<br>YOUR<br>GLOW</h1>
 <p class="h3-sub">Advanced skin science and aesthetic care, designed for natural radiance, balance and lasting confidence.</p>
@@ -431,5 +431,8 @@ new IntersectionObserver(function(es){if(es[0].isIntersecting)document.getElemen
 <script src="assets/lenis.min.js"></script>
 <script src="assets/site.js"></script><a class="fa-exit-demo" href="https://www.thefastudio.com/#template-icmedspa-skin-club" aria-label="Close and return to the IC Med Spa Med Spa template"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg><span>Close</span></a>
 
-</body>
+<script>(function(){var el=document.querySelector('.h3-char'),hero=document.querySelector('.hero3d');
+hero.addEventListener('pointermove',function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+el.style.transform='translateX(-50%) perspective(900px) rotateY('+(x*16)+'deg) rotateX('+(-y*10)+'deg) translateY('+(-y*18)+'px) scale(1.03)'});
+hero.addEventListener('pointerleave',function(){el.style.transform='translateX(-50%)'})})();</script></body>
 </html>
