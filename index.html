@@ -150,12 +150,56 @@ div:has(>#claimsTrack){display:none!important}
 </nav>
 <main id="main">
 
-<section class="vyra-exact"><img src="img/hero-exact.png" alt="IC Med Spa — Find Your Glow">
-<a class="vyra-book" href="https://www.joinblvd.com/b/icmedspa/widget#/cart" aria-label="Book Now"></a>
-<a class="vyra-consult" href="https://www.joinblvd.com/b/icmedspa/widget#/cart" aria-label="Book Consultation"></a></section>
-<style>.vyra-exact{position:relative;line-height:0}.vyra-exact img{width:100%;height:auto;display:block}
-.vyra-book{position:absolute;top:3%;right:3%;width:11%;height:7%}
-.vyra-consult{position:absolute;left:5%;bottom:19%;width:15%;height:7%}</style>
+<section class="hero3d">
+<nav class="h3-nav"><span class="h3-logo">IC <small>MED SPA</small></span>
+<a href="https://www.joinblvd.com/b/icmedspa/widget#/cart">Book Now →</a></nav>
+<div class="h3-word">GLOW</div>
+<img class="h3-char" src="img/character-3d.webp" alt="IC Med Spa doctor">
+<canvas id="water3d"></canvas>
+<div class="h3-left"><p>—&nbsp;&nbsp;MOVE IN CONFIDENCE</p><h1>FIND<br>YOUR<br>GLOW</h1>
+<p class="h3-sub">Advanced skin science and aesthetic care, designed for natural radiance, balance and lasting confidence.</p>
+<a class="h3-btn" href="https://www.joinblvd.com/b/icmedspa/widget#/cart">Book Consultation <span>→</span></a>
+<p class="h3-scroll">SCROLL<br>↓</p></div>
+<div class="h3-right"><p>LIGHT</p><p>FORM</p><p>NATURAL</p><p>ENERGY</p>
+<img src="img/batch1-15.webp" alt="IC Med Spa clinic"></div>
+</section>
+<style>
+.hero3d{position:relative;min-height:100svh;overflow:hidden;background:linear-gradient(120deg,#f4fafe,#e3f1fb 55%,#cfe7f8)}
+.h3-nav{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;justify-content:space-between;padding:26px 4vw;align-items:center}
+.h3-logo{font-family:'Cormorant Garamond',serif;font-size:38px}.h3-logo small{font-family:Jost;font-size:12px;letter-spacing:.4em}
+.h3-nav a{background:#111;color:#fff!important;padding:14px 26px;border-radius:999px;text-decoration:none}
+.h3-word{position:absolute;left:30%;top:16%;z-index:1;font-family:Archivo,sans-serif;font-weight:900;
+font-size:clamp(160px,26vw,420px);letter-spacing:-.03em;color:#111;line-height:.85}
+.h3-char{position:absolute;left:56%;bottom:0;transform:translateX(-50%);height:92%;z-index:2;mix-blend-mode:multiply}
+#water3d{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.h3-left{position:absolute;left:4vw;top:20%;z-index:4;max-width:430px}
+.h3-left>p:first-child{letter-spacing:.3em;font-size:12px}
+.h3-left h1{font-family:Archivo,sans-serif;font-weight:850;font-size:clamp(56px,7vw,110px);line-height:.98;margin:20px 0}
+.h3-sub{line-height:1.55;max-width:360px}
+.h3-btn{display:inline-flex;gap:18px;align-items:center;background:#111;color:#fff!important;
+padding:16px 26px;border-radius:999px;text-decoration:none;margin-top:22px}
+.h3-btn span{border:1px solid #fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
+.h3-scroll{margin-top:70px;letter-spacing:.3em;font-size:11px;line-height:2}
+.h3-right{position:absolute;right:4vw;top:20%;z-index:4;font-size:13px;letter-spacing:.24em}
+.h3-right p{border-bottom:1px solid #b9cdd9;padding:14px 70px 14px 0;margin:0}
+.h3-right img{width:190px;height:250px;object-fit:cover;border-radius:14px;margin-top:36px}
+@media(max-width:900px){.h3-right{display:none}.h3-char{opacity:.45;left:70%}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>(function(){var c=document.getElementById('water3d'),hero=c.parentElement;
+var r=new THREE.WebGLRenderer({canvas:c,alpha:true,antialias:true});
+var sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(42,1,.1,100);cam.position.z=8;
+var mat=new THREE.MeshPhysicalMaterial({color:0x9fd8ff,roughness:.03,metalness:0,transparent:true,opacity:.5,clearcoat:1});
+var ring=new THREE.Mesh(new THREE.TorusGeometry(2.5,.34,40,220),mat);
+ring.position.set(1.1,-.4,0);ring.rotation.set(1.15,.2,-.5);sc.add(ring);
+var ring2=new THREE.Mesh(new THREE.TorusKnotGeometry(1.7,.22,220,32),mat.clone());
+ring2.position.set(1.1,-.2,-.6);sc.add(ring2);
+sc.add(new THREE.AmbientLight(0xffffff,.8));
+var l=new THREE.DirectionalLight(0xbfe6ff,1.6);l.position.set(5,6,6);sc.add(l);
+function size(){r.setSize(hero.clientWidth,hero.clientHeight,false);cam.aspect=hero.clientWidth/hero.clientHeight;cam.updateProjectionMatrix()}
+size();addEventListener('resize',size);
+(function loop(t){requestAnimationFrame(loop);ring.rotation.z=t*.00025;ring.position.y=-.4+Math.sin(t*.0008)*.18;
+ring2.rotation.x=t*.0003;ring2.rotation.y=t*.00045;r.render(sc,cam)})(0)})();</script>
 <section class="vyra2">
 <div><p class="vyra-eyebrow">BUILT FOR WHAT MOVES YOU</p>
 <h2>NATURAL<br>HONEST<br>GLOWING</h2>
