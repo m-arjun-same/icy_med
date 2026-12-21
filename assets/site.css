@@ -756,3 +756,41 @@ html .pt.is-leaving{transform:translateY(0);animation:ptCover .65s var(--ease) b
 @media (max-width:350px){.word b{font-size:20px}.menu-btn i{display:none}}
 @media (pointer:coarse),(hover:none){.pol{touch-action:pan-y;cursor:default}}
 @media (pointer:coarse),(hover:none){.board__hint{display:none}}
+
+/* ---------- Mobile fit (2026-12-21) ---------- */
+@media (max-width:900px){
+  .sec-head h2{font-size:clamp(40px,12.5vw,56px);max-width:100%}
+  .pano__copy h2{font-size:clamp(38px,12vw,56px)}
+  .pano__copy{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 7vh)}
+  .scan__inner{grid-template-columns:minmax(0,1fr)}
+  .scan__copy,.callouts,.callouts li,.callouts b,.callouts span{min-width:0}
+  .callouts li{grid-template-columns:auto minmax(0,1fr)}
+  .stack__card{width:100%;min-width:0;height:calc(100svh - 96px)}
+  .stack__text{min-width:0;padding:22px}
+  .stack__text h3{font-size:clamp(38px,11.5vw,52px);overflow-wrap:break-word}
+  .stack__text p{max-width:100%}
+  .menu__links li{gap:10px}
+  .menu__links .num{width:auto}
+  .menu__links a{font-size:clamp(27px,8.6vw,40px)}
+  .word{padding:10px 0}
+  .bagbtn{padding:12px 0}
+  .menu-btn{min-height:44px}
+  .foot__cols a{display:inline-block;padding:7px 0}
+  .foot__legal a{display:inline-block;padding:7px 0}
+  .contact-cards a,.contact-cards h3{overflow-wrap:anywhere}
+  .feature h2,.bigquote{font-size:clamp(38px,11vw,52px)}
+  .spot h2,.notes h2{font-size:clamp(42px,12.5vw,60px)}
+  .panel{height:300px}
+  .panel__in{left:20px;right:20px;bottom:20px}
+  .grid4{gap:24px 12px}
+  .card h3{font-size:16px;overflow-wrap:break-word}
+  .card__row{gap:6px}
+}
+@media (max-width:560px){
+  .phero h1{font-size:clamp(38px,11.8vw,56px)}
+  .sp{padding-block:64px}
+  .sp-sm{padding-block:48px}
+  .pillbtn{padding:14px 20px}
+  .stickybuy{left:12px;right:12px;max-width:none;transform:translateY(180%);justify-content:space-between}
+  .stickybuy.on{transform:none}
+}
