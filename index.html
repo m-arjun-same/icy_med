@@ -85,7 +85,13 @@ section:nth-of-type(even){background:#f1e8f7}</style><style>.claims{display:none
 .hero__meta{color:#111!important}
 .state{background:#fff!important}
 .state__lines{color:#111!important}
-</style><style>.state{display:none!important}</style></head>
+</style><style>.state{display:none!important}</style><style>
+.vyra-left h1,.vyra2 h2{font-family:Archivo,Jost,sans-serif!important;font-weight:850;letter-spacing:-.03em}
+.vyra-img{width:min(38vw,520px);height:92%}
+.vyra2{background:#fff!important}
+#claimsTrack,.claims{display:none!important}
+div:has(>#claimsTrack){display:none!important}
+</style></head>
 <body data-page="home">
 <a class="skip" href="#main">Skip to content</a>
 <div class="pt" aria-hidden="true"><b class="cond"><span>IC Med Spa</span></b><i class="mono">Med Spa · New York</i></div>
@@ -389,7 +395,7 @@ new IntersectionObserver(function(es){if(es[0].isIntersecting)document.getElemen
 <script src="assets/lenis.min.js"></script>
 <script src="assets/site.js"></script><a class="fa-exit-demo" href="https://www.thefastudio.com/#template-icmedspa-skin-club" aria-label="Close and return to the IC Med Spa Med Spa template"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg><span>Close</span></a>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>(function(){var hero=document.querySelector('.hero');if(!hero||!window.THREE)return;
+<script>(function(){var hero=document.querySelector('.vyra');if(!hero||!window.THREE)return;
 var c=document.createElement('canvas');c.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3';
 hero.appendChild(c);var r=new THREE.WebGLRenderer({canvas:c,alpha:true,antialias:true});
 var sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100);cam.position.z=7;
