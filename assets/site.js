@@ -6,7 +6,8 @@
   function hashTarget(){var h=(location.hash||'').slice(1);if(!h)return null;try{return D.getElementById(decodeURIComponent(h))}catch(e){return null}}
   function toTop(){var t=hashTarget();if(t){t.scrollIntoView();W.scrollBy(0,-90)}else W.scrollTo(0,0)}
   toTop();
-  W.addEventListener('load',function(){if(W.scrollY>2||hashTarget())toTop();if(W.__dcLenis)W.__dcLenis.scrollTo(hashTarget()||0,{immediate:true,offset:hashTarget()?-90:0})});
+  var userScrolled=false;['wheel','touchmove','keydown'].forEach(function(ev){W.addEventListener(ev,function(){userScrolled=true},{passive:true,once:true})});
+  W.addEventListener('load',function(){if(userScrolled&&!hashTarget())return;if(W.scrollY>2||hashTarget())toTop();if(W.__dcLenis)W.__dcLenis.scrollTo(hashTarget()||0,{immediate:true,offset:hashTarget()?-90:0})});
   W.addEventListener('pageshow',function(e){if(e.persisted)toTop()});
   var reduce=W.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine=W.matchMedia('(pointer: fine)').matches;
@@ -251,7 +252,7 @@
 
   /* ================= Join the Club pop-up ================= */
   (function(){
-    if(['cart','account','404','coming-soon'].indexOf(page)>-1)return;
+    if(['home','cart','account','404','coming-soon'].indexOf(page)>-1)return; /* home: pop is display:none there, opening it would lenis.stop() invisibly and freeze scroll */
     var seen=false;try{seen=!!(sessionStorage.getItem('dc_pop')||localStorage.getItem('dc_joined'))}catch(e){}
     if(seen)return;
     var el=D.createElement('div');el.className='pop';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','popTitle');
@@ -302,12 +303,32 @@
   /* hold every tween until the curtain lifts, so entrances are seen instead of playing behind it */
   if(curtainEarly)gsap.globalTimeline.pause();
   ScrollTrigger.config({ignoreMobileResize:true});
-  if(W.Lenis&&!reduce&&!touchy){
-    lenis=new Lenis({lerp:.11});W.__dcLenis=lenis;
+  if(false&&W.Lenis&&!reduce&&!touchy){ /* native scroll only: smooth-scroll hijack removed 2026-12-21 (PageDown/End/fast-scroll stuck bug) */
+    lenis=new Lenis({lerp:.12,wheelMultiplier:1.15});W.__dcLenis=lenis;
     lenis.on('scroll',ScrollTrigger.update);
     gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);
+    /* keyboard + hash go through Lenis, else native jumps get eaten by the smooth target */
+    D.addEventListener('keydown',function(e){
+      var t=e.target;if(t&&(t.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(t.tagName)))return;
+      if(D.body.classList.contains('menu-open'))return;
+      var page=innerHeight*.92,dest=null;
+      if(e.key==='PageDown'||(e.key===' '&&!e.shiftKey))dest=lenis.targetScroll+page;
+      else if(e.key==='PageUp'||(e.key===' '&&e.shiftKey))dest=lenis.targetScroll-page;
+      else if(e.key==='End')dest=lenis.limit;
+      else if(e.key==='Home')dest=0;
+      else if(e.key==='ArrowDown')dest=lenis.targetScroll+120;
+      else if(e.key==='ArrowUp')dest=lenis.targetScroll-120;
+      if(dest===null)return;e.preventDefault();lenis.scrollTo(Math.max(0,Math.min(lenis.limit,dest)),{duration:.9});
+    });
+    var goHash=function(){var el=hashTarget();if(el){ScrollTrigger.refresh();lenis.scrollTo(el,{offset:-90,immediate:true})}};
+    if(location.hash){setTimeout(goHash,400);setTimeout(function(){if(!userScrolled)goHash()},1600)}
+    W.addEventListener('hashchange',goHash);
     D.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a||a.closest('.menu'))return;var id=a.getAttribute('href');if(id.length<2)return;var el;try{el=D.querySelector(id)}catch(x){return}if(el){e.preventDefault();lenis.scrollTo(el,{offset:-90,duration:1.4})}});
   }
+  /* native anchors: offset for fixed header, works for #visit on load + hashchange */
+  var goNativeHash=function(){var el=hashTarget();if(el)setTimeout(function(){W.scrollTo(0,el.getBoundingClientRect().top+W.scrollY-84)},60)};
+  if(location.hash){setTimeout(goNativeHash,500);setTimeout(function(){if(!userScrolled)goNativeHash()},1700)}
+  W.addEventListener('hashchange',goNativeHash);
   var headH=function(){var h=$('.head');return h?h.offsetHeight:64};
 
   /* ---------- Menu: circle wipe from the button ---------- */

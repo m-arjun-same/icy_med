@@ -966,3 +966,10 @@ html .pt.is-leaving{transform:translateY(0);animation:ptCover .65s var(--ease) b
   .h3-char{opacity:1!important;left:73%!important;height:86%!important}
   .h3-sub{max-width:272px}
 }
+
+/* Hero GLOW fits, right labels visible (2026-12-21 audit) */
+@media (min-width:901px){
+  .h3-word{left:25%!important;font-size:19vw!important}
+  .h3-right{z-index:5;background:rgba(244,250,254,.72);backdrop-filter:blur(6px);border-radius:16px;padding:10px 16px}
+}
+section[id],footer[id]{scroll-margin-top:84px}
