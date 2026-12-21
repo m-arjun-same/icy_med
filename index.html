@@ -358,5 +358,19 @@ new IntersectionObserver(function(es){if(es[0].isIntersecting)document.getElemen
 <script src="assets/ScrollTrigger.min.js"></script>
 <script src="assets/lenis.min.js"></script>
 <script src="assets/site.js"></script><a class="fa-exit-demo" href="https://www.thefastudio.com/#template-icmedspa-skin-club" aria-label="Close and return to the IC Med Spa Med Spa template"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg><span>Close</span></a>
-</body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>(function(){var hero=document.querySelector('.hero');if(!hero||!window.THREE)return;
+var c=document.createElement('canvas');c.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3';
+hero.appendChild(c);var r=new THREE.WebGLRenderer({canvas:c,alpha:true,antialias:true});
+var sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100);cam.position.z=7;
+var mat=new THREE.MeshPhysicalMaterial({color:0xbfe3ff,metalness:0,roughness:.05,transparent:true,opacity:.55,clearcoat:1});
+var knot=new THREE.Mesh(new THREE.TorusKnotGeometry(1.6,.42,220,36),mat);sc.add(knot);
+var ice=new THREE.Mesh(new THREE.IcosahedronGeometry(1.1,0),mat.clone());ice.position.set(2.4,-1.2,0);sc.add(ice);
+sc.add(new THREE.AmbientLight(0xffffff,.7));
+var l=new THREE.DirectionalLight(0x9fd4ff,1.4);l.position.set(4,6,6);sc.add(l);
+var l2=new THREE.PointLight(0xffffff,1.2);l2.position.set(-4,-2,4);sc.add(l2);
+function size(){r.setSize(hero.clientWidth,hero.clientHeight,false);cam.aspect=hero.clientWidth/hero.clientHeight;cam.updateProjectionMatrix()}
+size();addEventListener('resize',size);var mx=0;addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5});
+(function loop(t){requestAnimationFrame(loop);knot.rotation.x=t*.00025;knot.rotation.y=t*.0004+mx;
+ice.rotation.y=-t*.0005;ice.position.y=-1.2+Math.sin(t*.001)*.25;r.render(sc,cam)})(0)})();</script></body>
 </html>
