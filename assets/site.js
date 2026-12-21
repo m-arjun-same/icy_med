@@ -1,4 +1,4 @@
-/* Dewcoast Skin Club, shared site script */
+/* IC Med Spa, shared site script */
 (function(){
   var D=document, W=window, root=D.documentElement;
   /* Always open a page at the very top (unless the link points at a section on it) */
@@ -46,7 +46,7 @@
     $$('[data-shipping]').forEach(function(s){s.textContent=st===0?'—':(left>0?'$6':'Free')});
     $$('[data-total]').forEach(function(s){s.textContent=money(st+(st>0&&left>0?6:0))});
     $$('[data-cart-items]').forEach(function(box){
-      if(!cart.length){box.innerHTML='<div class="drawer__empty"><p class="cond" style="font-size:44px;margin:0">Your bag is empty</p><p class="muted" style="margin:0">Start with the SPF everyone is talking about.</p><a class="pillbtn pillbtn--dark" href="product.html#daybreak-glow-fluid-spf-50">Shop Daybreak SPF 50</a></div>';return}
+      if(!cart.length){box.innerHTML='<div class="drawer__empty"><p class="cond" style="font-size:44px;margin:0">Your bag is empty</p><p class="muted" style="margin:0">Start with the treatment everyone is talking about.</p><a class="pillbtn pillbtn--dark" href="product.html#daybreak-glow-fluid-treatment-50">Shop Daybreak Liquid BBL</a></div>';return}
       box.innerHTML=cart.map(function(l){return lineHTML(l)}).join('');
     });
     $$('[data-cart-hide-empty]').forEach(function(el){el.hidden=!cart.length});
@@ -140,12 +140,12 @@
 
   /* ================= Page: product ================= */
   function renderProduct(){
-    var id=(location.hash||'').slice(1)||wantedHash();var p=byId[id]||byId['daybreak-glow-fluid-spf-50'];if(!p)return;
-    D.title=p.name+' | Dewcoast Skin Club';
+    var id=(location.hash||'').slice(1)||wantedHash();var p=byId[id]||byId['daybreak-glow-fluid-treatment-50'];if(!p)return;
+    D.title=p.name+' | IC Med Spa';
     var md=$('meta[name="description"]');if(md)md.setAttribute('content',p.name+'. '+p.tagline+' '+money(p.price)+', '+p.size+'. Free shipping over $75.');
     $$('[data-p]').forEach(function(el){var k=el.getAttribute('data-p');if(k==='price')el.textContent=money(p.price);else if(p[k]!==undefined)el.textContent=p[k]});
     $('#pCrumb').textContent=p.name;$('#pCat').textContent=p.catLabel;$('#pCat').setAttribute('href',({sun:'sun-care.html',face:'face.html',body:'body.html'})[p.cat]||'shop.html');
-    var g=$('.gallery');g.innerHTML='<figure><img src="img/p-'+p.id+'.webp" alt="'+esc(p.name)+' by Dewcoast, '+esc(p.size)+'"></figure>'+p.gallery.map(function(x){return '<figure><img src="img/'+x[0]+'.webp" alt="'+esc(x[1])+'" loading="lazy"></figure>'}).join('');
+    var g=$('.gallery');g.innerHTML='<figure><img src="img/p-'+p.id+'.webp" alt="'+esc(p.name)+' by IC Med Spa, '+esc(p.size)+'"></figure>'+p.gallery.map(function(x){return '<figure><img src="img/'+x[0]+'.webp" alt="'+esc(x[1])+'" loading="lazy"></figure>'}).join('');
     $('#pBenefits').innerHTML=p.benefits.map(function(b){return '<p>'+esc(b)+'</p>'}).join('');
     $('#pInci').textContent=p.inci;$('#pHow').textContent=p.how;
     $('#pKeys').innerHTML=p.keys.map(function(k){return '<div class="key" data-reveal><b class="cond">'+esc(k[0])+'</b><h3 class="semi">'+esc(k[1])+'</h3><p>'+esc(k[2])+'</p></div>'}).join('');
@@ -153,7 +153,7 @@
     var sb=$('.stickybuy img');if(sb){sb.src='img/p-'+p.id+'-sm.webp';sb.alt=p.name}
     var rel=PRODUCTS.filter(function(x){return x.id!==p.id&&(x.cat===p.cat||x.pair===p.id||p.pair===x.id)}).concat(PRODUCTS.filter(function(x){return x.id!==p.id&&x.cat!==p.cat})).slice(0,4);
     $('#pRelated').innerHTML=rel.map(cardHTML).join('');
-    var ld=$('#pLd');if(ld)ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"Product","name":p.name,"description":p.desc,"image":"https://www.dewcoast.com/img/p-"+p.id+".webp","sku":"DC-"+p.order,"brand":{"@type":"Brand","name":"Dewcoast"},"offers":{"@type":"Offer","price":p.price.toFixed(2),"priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://www.dewcoast.com/product.html#"+p.id}});
+    var ld=$('#pLd');if(ld)ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"Product","name":p.name,"description":p.desc,"image":"https://www.ic-med-spa.com/img/p-"+p.id+".webp","sku":"DC-"+p.order,"brand":{"@type":"Brand","name":"IC Med Spa"},"offers":{"@type":"Offer","price":p.price.toFixed(2),"priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://www.ic-med-spa.com/product.html#"+p.id}});
     var qn=$('#pQty');if(qn)qn.textContent='1';
   }
   function cardHTML(p){return '<article class="card" data-reveal><a class="card__media" href="product.html#'+p.id+'" data-tilt>'+(p.badge?'<span class="card__tag'+(p.badgeBlue?' card__tag--blue':'')+'">'+esc(p.badge)+'</span>':'')+'<img class="main" src="img/p-'+p.id+'-sm.webp" alt="'+esc(p.name)+'" loading="lazy"><img class="alt" src="img/'+p.alt+'.webp" alt="" loading="lazy"><button class="card__quick" type="button" data-add="'+p.id+'">Quick add · '+money(p.price)+'</button></a><div class="card__row"><h3><a href="product.html#'+p.id+'">'+esc(p.name)+'</a></h3><span class="pr">'+money(p.price)+'</span></div><span class="mono">'+esc(p.size)+'</span><p>'+esc(p.short)+'</p></article>'}
@@ -182,7 +182,7 @@
       var picks=['shoreline-gel-cleanser'];
       picks.push({dry:'surf-barrier-cream',oily:'salt-water-essence',combo:'dew-drop-serum'}[ans.skin]||'dew-drop-serum');
       picks.push({glow:'sunrise-c-drops',calm:'after-sun-cooling-gel',hydrate:'dew-drop-serum'}[ans.goal]||'sunrise-c-drops');
-      picks.push('daybreak-glow-fluid-spf-50');
+      picks.push('daybreak-glow-fluid-treatment-50');
       picks=picks.filter(function(v,i,a){return a.indexOf(v)===i});
       if(picks.length<4)picks.push(ans.sun==='daily'?'afterglow-body-oil':'overnight-tide-mask');
       var names={dry:'Dry and thirsty',oily:'Oily and shiny',combo:'A bit of both'};
@@ -259,9 +259,9 @@
       '<div class="pop__card">'+
         '<button class="pop__x" type="button" aria-label="Close" data-pop-close><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.6"/></svg></button>'+
         '<div class="pop__media"><img src="img/batch3-14.webp" alt="Sun-warmed skin with water droplets under palm shadows" loading="lazy">'+
-          '<div class="pop__stamp" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="popc" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text font-family="DM Mono, monospace" font-size="9.6" letter-spacing="2.6" fill="currentColor"><textPath href="#popc">DEWCOAST · SKIN CLUB · MEMBERS · </textPath></text><circle cx="50" cy="50" r="15" fill="currentColor"/></svg></div></div>'+
+          '<div class="pop__stamp" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="popc" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text font-family="DM Mono, monospace" font-size="9.6" letter-spacing="2.6" fill="currentColor"><textPath href="#popc">IC MED SPA · SKIN CLUB · MEMBERS · </textPath></text><circle cx="50" cy="50" r="15" fill="currentColor"/></svg></div></div>'+
         '<div class="pop__body">'+
-          '<span class="pop__eyebrow">The Dewcoast Skin Club</span>'+
+          '<span class="pop__eyebrow">The IC Med Spa</span>'+
           '<h2 class="pop__title" id="popTitle">Take <em>15%</em> off your first glow.</h2>'+
           '<p>Join the Club for early access to drops, the weekly glow report and members-only beach-day sets.</p>'+
           '<form class="pop__form" novalidate><label class="sr-only" for="popEmail">Email address</label><input id="popEmail" type="email" placeholder="you@email.com" autocomplete="email" required><button class="pillbtn pillbtn--dark" type="submit">Unlock 15% off</button></form>'+
