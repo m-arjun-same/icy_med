@@ -155,7 +155,7 @@ div:has(>#claimsTrack){display:none!important}
 <a href="https://www.joinblvd.com/b/icmedspa/widget#/cart">Book Now →</a></nav>
 <div class="h3-word">GLOW</div>
 <img class="h3-char" src="img/character-3d.webp" alt="IC Med Spa doctor">
-<canvas id="water3d"></canvas>
+
 <div class="h3-left"><p>—&nbsp;&nbsp;MOVE IN CONFIDENCE</p><h1>FIND<br>YOUR<br>GLOW</h1>
 <p class="h3-sub">Advanced skin science and aesthetic care, designed for natural radiance, balance and lasting confidence.</p>
 <a class="h3-btn" href="https://www.joinblvd.com/b/icmedspa/widget#/cart">Book Consultation <span>→</span></a>
@@ -186,20 +186,7 @@ padding:16px 26px;border-radius:999px;text-decoration:none;margin-top:22px}
 @media(max-width:900px){.h3-right{display:none}.h3-char{opacity:.45;left:70%}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>(function(){var c=document.getElementById('water3d'),hero=c.parentElement;
-var r=new THREE.WebGLRenderer({canvas:c,alpha:true,antialias:true});
-var sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(42,1,.1,100);cam.position.z=8;
-var mat=new THREE.MeshPhysicalMaterial({color:0x9fd8ff,roughness:.03,metalness:0,transparent:true,opacity:.5,clearcoat:1});
-var ring=new THREE.Mesh(new THREE.TorusGeometry(2.5,.34,40,220),mat);
-ring.position.set(1.1,-.4,0);ring.rotation.set(1.15,.2,-.5);sc.add(ring);
-var ring2=new THREE.Mesh(new THREE.TorusKnotGeometry(1.7,.22,220,32),mat.clone());
-ring2.position.set(1.1,-.2,-.6);sc.add(ring2);
-sc.add(new THREE.AmbientLight(0xffffff,.8));
-var l=new THREE.DirectionalLight(0xbfe6ff,1.6);l.position.set(5,6,6);sc.add(l);
-function size(){r.setSize(hero.clientWidth,hero.clientHeight,false);cam.aspect=hero.clientWidth/hero.clientHeight;cam.updateProjectionMatrix()}
-size();addEventListener('resize',size);
-(function loop(t){requestAnimationFrame(loop);ring.rotation.z=t*.00025;ring.position.y=-.4+Math.sin(t*.0008)*.18;
-ring2.rotation.x=t*.0003;ring2.rotation.y=t*.00045;r.render(sc,cam)})(0)})();</script>
+
 <section class="vyra2">
 <div><p class="vyra-eyebrow">BUILT FOR WHAT MOVES YOU</p>
 <h2>NATURAL<br>HONEST<br>GLOWING</h2>
