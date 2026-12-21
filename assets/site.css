@@ -916,3 +916,46 @@ html .pt.is-leaving{transform:translateY(0);animation:ptCover .65s var(--ease) b
 .ui-nature .ui-dark img{object-position:78% 50%}
 .ui-lab .ui-topnav{position:relative;z-index:4}
 .ui-lab .ui-figure{height:90%}
+
+/* ---------- Mobile fit every section (2026-12-21, new cards) ---------- */
+@media (max-width:700px){
+  body .h3-word{font-size:21vw!important;right:14px!important}
+  .vyra-stats span{font-size:9px;letter-spacing:.06em}
+  .panel{height:340px;clip-path:none!important}
+  .panel__in h3{font-size:44px}
+  .card__row h3{min-width:0}
+  .social__handle{font-size:12.2vw;letter-spacing:-.02em;white-space:nowrap;text-align:center}
+  #priceList>div{gap:14px!important;padding:18px 0!important}
+  #priceList h3{font-size:22px!important;line-height:1.15}
+  #priceList p{font-size:13px}
+  .board{height:480px}
+  /* new reference cards fill the phone screen, readable type */
+  .stack__card.ui-card{height:calc(100svh - 88px);min-height:600px}
+  .ui-percival{grid-template-columns:23% 32% 45%}
+  .ui-rail{padding:20px 12px}.ui-logo{font-size:11px}
+  .ui-railnav{font-size:9px;gap:20px;margin-top:32%}
+  .ui-percival .ui-panel{padding:22px 18px}
+  .ui-icons{margin-bottom:30px}.ui-crumb{font-size:12px}
+  .ui-percival .ui-title{font-size:31px}
+  .ui-price{font-size:13px;margin:18px 0 12px}
+  .ui-percival .ui-copy{font-size:13.5px;line-height:1.55}
+  .ui-outline{padding:15px 6px;font-size:10px;margin-top:22px}
+  .ui-nature .ui-panel{padding:26px 20px}
+  .ui-nature .ui-title{font-size:46px;margin-top:22%}
+  .ui-nature .ui-title span{font-size:15px}
+  .ui-copyblock{font-size:13.5px;margin-top:14%}
+  .ui-arrows{font-size:32px;padding-bottom:12px}
+  .ui-lab .ui-title{font-size:72px}
+  .ui-lab .ui-sub{font-size:13.5px}
+  .ui-band{top:54%;height:31%}
+  .ui-lab .ui-figure{height:92%}
+  .ui-hellopaul .ui-figure{height:100%}
+  .ui-hellopaul .ui-title{font-size:47px}
+  .ui-hellopaul .ui-copy{bottom:12%}
+}
+.ui-percival,.ui-nature{grid-template-rows:minmax(0,1fr)}
+@media (max-width:700px){
+  .ui-nature .ui-title{margin-top:34%}
+  .ui-copyblock{margin-top:24%}
+  .ui-lab .ui-sub{left:20px;top:41%;width:42%;z-index:3;text-shadow:0 1px 10px #f3f1f6}
+}
