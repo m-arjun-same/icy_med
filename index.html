@@ -85,7 +85,7 @@ section:nth-of-type(even){background:#f1e8f7}</style><style>.claims{display:none
 .hero__meta{color:#111!important}
 .state{background:#fff!important}
 .state__lines{color:#111!important}
-</style></head>
+</style><style>.state{display:none!important}</style></head>
 <body data-page="home">
 <a class="skip" href="#main">Skip to content</a>
 <div class="pt" aria-hidden="true"><b class="cond"><span>IC Med Spa</span></b><i class="mono">Med Spa · New York</i></div>
@@ -131,18 +131,48 @@ section:nth-of-type(even){background:#f1e8f7}</style><style>.claims{display:none
 </nav>
 <main id="main">
 
-<section class="hero" aria-labelledby="h1">
-  <div class="hero__media" id="heroMedia" data-fx=".55" data-fy=".45">
-    <img id="heroImg" src="img/batch4-02.webp" alt="Woman with curly hair and glossy, dewy skin lying on white sand with palm shadows across her face" fetchpriority="high">
-    <canvas id="heroGl" aria-hidden="true"></canvas><div class="hero__shade"></div>
-  </div>
-  <div class="hero__meta wrap mono"><div><span>MOVE IN CONFIDENCE.</span><span>FIND YOUR GLOW.</span></div><div class="hide-sm" style="text-align:right"><span>LIGHT FORM.</span><span>NATURAL ENERGY.</span></div></div>
-  <div class="hero__cta wrap">
-    <h1 id="h1">Liquid BBL, Botox and skin treatments for natural-looking results in New York.</h1>
-    <div class="row"><a class='pillbtn' href='/product#daybreak-glow-fluid-treatment-50'>Book a consultation <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h14M9 2l6 6-6 6"/></svg></a><a class='pillbtn pillbtn--glass' href='/routine'>Find your treatment</a></div>
-  </div>
-  <p class="hero__word cond" aria-hidden="true" data-fit="0.98"><span class="l">I</span><span class="l">C</span><span class="l">M</span><span class="l">E</span><span class="l">D</span><span class="l">S</span><span class="l">P</span><span class="l">A</span></p>
+<section class="vyra">
+<div class="vyra-word">GLOW</div>
+<img class="vyra-img" src="img/signature-inna.webp" alt="Inna Chornokan, IC Med Spa">
+<div class="vyra-left"><p class="vyra-eyebrow">MOVE IN CONFIDENCE.</p>
+<h1>FIND<br>YOUR<br>GLOW.</h1>
+<p>Med spa treatments for a fresher, clearer, stronger you. Where natural results meet your element.</p>
+<a class="vyra-btn" href="https://www.joinblvd.com/b/icmedspa/widget#/cart">Book Free Consult →</a>
+<p class="vyra-proof"><b>3</b> New York locations<br><span>Manhattan · Brooklyn · Staten Island</span></p>
+<p class="vyra-scroll">SCROLL ↓</p></div>
+<div class="vyra-right"><p>LIGHT FORM.<br>NATURAL ENERGY.</p>
+<img src="img/batch2-01.webp" alt="IC Med Spa treatment">
+<p class="vyra-jp">「輝き」</p>
+<p class="vyra-note">⊕ A FRESHER<br>TOMORROW<br>IN MOTION.</p></div>
 </section>
+<section class="vyra2">
+<div><p class="vyra-eyebrow">BUILT FOR WHAT MOVES YOU</p>
+<h2>NATURAL<br>HONEST<br>GLOWING</h2>
+<p>Honest planning. Natural results. Prices upfront. Designed to keep up with every version of you.</p>
+<a class="vyra-btn" href="#lineup">See Treatments →</a>
+<div class="vyra-stats"><p><b>15</b><span>TREATMENTS PRICED</span></p><p><b>Free</b><span>CONSULTATION</span></p><p><b>100%</b><span>NATURAL LOOK</span></p></div></div>
+<div class="vyra2-media"><img src="img/batch1-15.webp" alt="IC Med Spa clinic"><p>FEEL<br>THE GLOW —○</p></div>
+<ul class="vyra-list"><li>LIQUID BBL —</li><li>BOTOX —</li><li>FILLERS —</li><li>SKIN —</li></ul>
+</section>
+<style>
+.vyra{position:relative;min-height:100svh;background:linear-gradient(180deg,#eaf4fb,#fff);overflow:hidden;padding:90px 4vw 40px}
+.vyra-word{position:absolute;inset:12% 0 auto;text-align:center;font-size:clamp(120px,22vw,340px);font-weight:900;letter-spacing:-.04em;color:#111;line-height:.85;z-index:0}
+.vyra-img{position:absolute;left:50%;top:8%;transform:translateX(-50%);height:88%;z-index:1;object-fit:cover;border-radius:24px}
+.vyra-left{position:relative;z-index:2;max-width:420px}.vyra-eyebrow{letter-spacing:.28em;font-size:12px}
+.vyra-left h1{font-size:clamp(52px,6vw,92px);line-height:.95;margin:18px 0;font-family:Jost,sans-serif;font-weight:800}
+.vyra-btn{display:inline-block;background:#111;color:#fff!important;padding:16px 28px;border-radius:999px;text-decoration:none;margin:18px 0}
+.vyra-proof span{color:#666}.vyra-scroll{margin-top:60px;letter-spacing:.3em;font-size:11px}
+.vyra-right{position:absolute;right:4vw;top:110px;z-index:2;text-align:left;font-size:13px;letter-spacing:.08em}
+.vyra-right img{width:150px;height:110px;object-fit:cover;margin:18px 0}
+.vyra-jp{font-size:28px}.vyra-note{margin-top:120px;font-size:11px;letter-spacing:.14em}
+.vyra2{display:grid;grid-template-columns:1.1fr 1.2fr .5fr;gap:40px;padding:90px 4vw;background:#fff;align-items:center}
+.vyra2 h2{font-size:clamp(44px,5vw,80px);line-height:.95;margin:16px 0;font-family:Jost,sans-serif;font-weight:800}
+.vyra-stats{display:flex;gap:34px;margin-top:44px}.vyra-stats b{display:block;font-size:34px}
+.vyra-stats span{font-size:10px;letter-spacing:.14em;color:#666}
+.vyra2-media{position:relative}.vyra2-media img{width:100%;height:520px;object-fit:cover;border-radius:18px}
+.vyra-list{list-style:none;padding:0;font-size:11px;letter-spacing:.16em;display:grid;gap:26px}
+@media(max-width:900px){.vyra-right{display:none}.vyra-img{opacity:.35}.vyra2{grid-template-columns:1fr}}
+</style>
 
 <div class="band" aria-hidden="true"><div class="band__track cond"><span>Results that look natural</span><span>Prices you see upfront</span><span>No surgery</span><span>Free consult</span></div></div>
 
