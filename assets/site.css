@@ -959,3 +959,10 @@ html .pt.is-leaving{transform:translateY(0);animation:ptCover .65s var(--ease) b
   .ui-copyblock{margin-top:24%}
   .ui-lab .ui-sub{left:20px;top:41%;width:42%;z-index:3;text-shadow:0 1px 10px #f3f1f6}
 }
+
+/* Hero 3D asset: full brightness, never faded (2026-12-21) */
+.h3-char{opacity:1!important;filter:brightness(1.07) saturate(1.14) contrast(1.06) drop-shadow(0 24px 34px rgba(35,90,130,.28))}
+@media (max-width:900px){
+  .h3-char{opacity:1!important;left:73%!important;height:86%!important}
+  .h3-sub{max-width:272px}
+}
